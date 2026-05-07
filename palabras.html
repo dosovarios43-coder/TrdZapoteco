@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor Zapoteco | Todas las palabras</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="container">
+    <div class="glass-card">
+        <div style="text-align: center;">
+            <h1>Todas las palabras</h1>
+            <div class="sub">📖 Diccionario completo zapoteco - español</div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">📖 Traductor</a>
+            <a href="palabras.html" class="nav-btn active">📚 Ver todas las palabras</a>
+            <a href="agregar.html" class="nav-btn">✍️ Agregar palabra nueva</a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchWord" placeholder="🔍 Buscar palabra en zapoteco o español...">
+        </div>
+
+        <div style="text-align: center;">
+            <span class="stats" id="wordCount">Cargando palabras...</span>
+        </div>
+
+        <div class="word-grid" id="wordListContainer">
+            <div style="text-align:center; padding:20px;">⏳ Cargando diccionario...</div>
+        </div>
+
+        <footer>🌮 Total de palabras registradas</footer>
+    </div>
+</div>
+
+<script src="js/diccionario.js"></script>
+<script>
+function renderizarPalabras(palabras) {
+    const container = document.getElementById('wordListContainer');
+    if (!palabras || palabras.length === 0) {
+        container.innerHTML = '<div class="no-results">📭 No se encontraron palabras</div>';
+        return;
+    }
+    
+    let html = '';
+    palabras.forEach(palabra => {
+        html += `
+            <div class="word-card">
+                <span class="zap-word">${escapeHtml(palabra.zapoteco)}</span>
+                <span class="es-meaning">${escapeHtml(palabra.significado)}</span>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function buscarYRenderizar() {
+    const query = document.getElementById('searchWord').value;
+    const filtradas = buscarPalabras(query);
+    renderizarPalabras(filtradas);
+    document.getElementById('wordCount').innerHTML = `📊 ${filtradas.length} de ${diccionarioGlobal.length} palabras`;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await cargarDiccionario();
+    renderizarPalabras(diccionarioGlobal);
+    document.getElementById('wordCount').innerHTML = `📊 ${diccionarioGlobal.length} palabras registradas`;
+    
+    document.getElementById('searchWord').addEventListener('keyup', buscarYRenderizar);
+});
+</script>
+</body>
+</html>

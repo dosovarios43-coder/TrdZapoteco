@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor Zapoteco | Inicio</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="container">
+    <div class="glass-card">
+        <div style="text-align: center;">
+            <h1>Traductor en zapoteco</h1>
+            <div class="sub">🌾 Jñaa binniguendá · Revive nuestra palabra</div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn active">📖 Traductor</a>
+            <a href="palabras.html" class="nav-btn">📚 Ver todas las palabras</a>
+            <a href="agregar.html" class="nav-btn">✍️ Agregar palabra nueva</a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Escribe en zapoteco o español... ej: yoo, casa, nahuini">
+            <button id="searchBtn">🔍 Traducir</button>
+        </div>
+        <div class="result-area" id="resultArea">
+            <div style="opacity: 0.7; text-align: center;">✨ Escribe una palabra y presiona buscar ✨</div>
+        </div>
+
+        <footer>🌮 Dxi' nga runi' · Palabras con raíz</footer>
+    </div>
+</div>
+
+<script src="js/diccionario.js"></script>
+<script>
+async function realizarTraduccion() {
+    const query = document.getElementById('searchInput').value.trim();
+    const resultArea = document.getElementById('resultArea');
+    
+    if (!query) {
+        resultArea.innerHTML = '<div style="text-align:center;">🔎 Escribe una palabra para traducir</div>';
+        return;
+    }
+    
+    resultArea.innerHTML = '<div style="text-align:center;">⏳ Buscando...</div>';
+    
+    const resultado = traducir(query);
+    
+    if (resultado) {
+        resultArea.innerHTML = `
+            <div class="result-word">✨ ${escapeHtml(resultado.zapoteco)}</div>
+            <div class="meaning-badge">📖 Significado: ${escapeHtml(resultado.significado)}</div>
+        `;
+    } else {
+        resultArea.innerHTML = `
+            <div style="text-align:center;">
+                ❌ No se encontró "<strong>${escapeHtml(query)}</strong>" en el diccionario.<br><br>
+                📌 ¿Quieres agregarla? Ve a la sección <strong>"Agregar palabra nueva"</strong>
+            </div>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await cargarDiccionario();
+    
+    document.getElementById('searchBtn').addEventListener('click', realizarTraduccion);
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') realizarTraduccion();
+    });
+});
+</script>
+</body>
+</html>

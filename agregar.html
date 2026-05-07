@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traductor Zapoteco | Agregar palabra</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="container">
+    <div class="glass-card">
+        <div style="text-align: center;">
+            <h1>Agregar palabra nueva</h1>
+            <div class="sub">🌱 Ayuda a preservar nuestra lengua</div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">📖 Traductor</a>
+            <a href="palabras.html" class="nav-btn">📚 Ver todas las palabras</a>
+            <a href="agregar.html" class="nav-btn active">✍️ Agregar palabra nueva</a>
+        </div>
+
+        <div class="form-container">
+            <div class="form-group">
+                <label>📝 Palabra en zapoteco</label>
+                <input type="text" id="newZap" placeholder="Ejemplo: riaxa, guixi, meuxubi">
+            </div>
+
+            <div class="form-group">
+                <label>🇪🇸 Significado en español</label>
+                <input type="text" id="newMeaning" placeholder="Ejemplo: se paga, basura, alacran">
+            </div>
+
+            <button id="submitWordBtn" class="btn-submit">➕ Guardar palabra</button>
+            <div id="formFeedback" class="alert-msg"></div>
+
+            <div class="info-box">
+                <h3>💡 Ejemplos de palabras recientes</h3>
+                <span class="example-tag">riaxa → se paga</span>
+                <span class="example-tag">guixi → basura</span>
+                <span class="example-tag">meuxubi → alacran</span>
+                <span class="example-tag">neza → camino</span>
+                <span class="example-tag">ñee → pie</span>
+                <p style="margin-top: 12px; font-size: 0.85rem;">✨ ¡Las palabras se guardan en tu navegador!</p>
+            </div>
+        </div>
+
+        <footer>🌮 Dxi' nga runi' · Comparte tu conocimiento</footer>
+    </div>
+</div>
+
+<script src="js/diccionario.js"></script>
+<script>
+function agregarNuevaPalabra() {
+    const zap = document.getElementById('newZap').value.trim();
+    const meaning = document.getElementById('newMeaning').value.trim();
+    const feedback = document.getElementById('formFeedback');
+    
+    if (!zap || !meaning) {
+        feedback.textContent = '❌ Por favor, completa ambos campos';
+        feedback.style.background = '#ffe0cc';
+        return;
+    }
+    
+    const resultado = agregarPalabra(zap, meaning);
+    
+    if (resultado.success) {
+        feedback.textContent = '✅ ' + resultado.message;
+        feedback.style.background = '#d9f0da';
+        document.getElementById('newZap').value = '';
+        document.getElementById('newMeaning').value = '';
+        setTimeout(() => {
+            feedback.style.opacity = '0';
+            setTimeout(() => {
+                feedback.textContent = '';
+                feedback.style.opacity = '1';
+                feedback.style.background = '';
+            }, 500);
+        }, 3000);
+    } else {
+        feedback.textContent = '⚠️ ' + resultado.message;
+        feedback.style.background = '#ffe0cc';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await cargarDiccionario();
+    
+    document.getElementById('submitWordBtn').addEventListener('click', agregarNuevaPalabra);
+    
+    document.getElementById('newZap').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') agregarNuevaPalabra();
+    });
+    document.getElementById('newMeaning').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') agregarNuevaPalabra();
+    });
+});
+</script>
+</body>
+</html>
